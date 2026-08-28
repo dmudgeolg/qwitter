@@ -17,6 +17,13 @@
                 <img src="https://s.gravatar.com/avatar/ce7f3697e231df38b3ca6065848520da?s=80">
               </q-avatar>
             </template>
+            <template v-slot:hint>
+              <div class="character-counter">
+                <span :class="{ 'text-negative': newQweetContent.length > 280 }">
+                  {{ newQweetContent.length }}/280
+                </span>
+              </div>
+            </template>
           </q-input>
         </div>
         <div class="col col-shrink">
@@ -200,6 +207,10 @@ export default {
   textarea
     font-size: 19px
     line-height: 1.4 !important
+.character-counter
+  text-align: right
+  font-size: 12px
+  color: $grey-7
 .divider
   border-top: 1px solid
   border-bottom: 1px solid
